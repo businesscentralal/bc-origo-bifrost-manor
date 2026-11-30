@@ -9,7 +9,7 @@ Bifrost Manor connects Business Central with Manor, the practice-management syst
 an agent can read Manor clients, projects, time entries, rates and invoices, and (after confirmation) create or update
 them, through Bifröst message types. Nothing is ever deleted in Manor.
 
-**Status:** setup, API client and five approved read message types. Other message types are tracked separately in this repository's issues.
+**Status:** setup, read operations and confirmed creates/updates are implemented. Discover the installed operations through Bifröst help; see the in-repository help below.
 API notes: [docs/manor-api-summary.md](docs/manor-api-summary.md).
 
 Foundation discovers this app on **Bifrost Setup** through its application registry. Assign `BIFROST Manor ori`,
@@ -23,7 +23,7 @@ recorded in [.claude/CLAUDE.md](.claude/CLAUDE.md).
 3. Use **Set API Key** to enter a new key in the masked dialog. Only key presence is displayed afterwards. **Clear API Key** removes it for the current company.
 4. Enable the connection when configuration is complete. A test environment is a separate instance on the same fixed Manor host.
 
-`BIFROST MnrRead ori` reads existing setup and key presence and executes the five read message types. `BIFROST MnrFull ori` creates and edits setup and manages keys. Keys are `SecretText` in company-scoped IsolatedStorage; deleting setup through its table trigger removes the key. No URL or key field is stored in the setup table.
+`BIFROST MnrRead ori` reads existing setup and key presence and executes the read message types. `BIFROST MnrFull ori` creates and edits setup and manages keys. Keys are `SecretText` in company-scoped IsolatedStorage; deleting setup through its table trigger removes the key. No URL or key field is stored in the setup table.
 
 AL integrations select `Manor Transport ori` through `Manor Environment ori`. The mock uses `Manor Mock Store ori.RegisterResponse`, records method/path/query/body, and returns 404 for unregistered routes. Call `Reset` before and after each test. `Send` returns true for a 2xx response and false for other statuses. The response codeunit exposes status and body; no transport exposes the stored API key.
 
@@ -55,3 +55,16 @@ Updated inbound invoices are inclusive. Duplicate ids across pages collapse to t
 Time lists cannot distinguish invoiced from unbilled entries. Invoice endpoints are Beta and summarised invoice lines need not identify individual time entries. Read the bilingual runtime contracts for field meanings, visibility limits, parameters and errors. Foundation canonicalizes contract chapters to English, so their human descriptions include the Icelandic wording explicitly alongside English; catalogue descriptions and runtime errors follow the requested language.
 
 MCP verification uses disposable exact-route fixtures in the test app's `Manor Read Fixture ori` table. Its subscriber runs only for Mock transport in a CRONUS demo company; test code seeds and deletes its own fixtures. Product sessions without the test app keep the session-local mock behavior.
+
+## Help (unpublished app)
+
+Start with the [English help](docs/help/en-US/index.md) or [íslenskar leiðbeiningar](docs/help/is-IS/index.md). Setup, key handling, permissions, troubleshooting and vocabulary stay in this repository until AppSource preparation. Context-sensitive public help is not published yet.
+
+The bilingual message-type overview is generated from each registered `Msg Contract ori.GetOverview` implementation. Read `Help.Implementation.Get` for the installed contract, including parameters, effects and examples. After a contract overview changes, run:
+
+```powershell
+./tools/Update-ManorMessageHelp.ps1
+./tools/Test-HelpLinks.ps1
+```
+
+The link check validates local unpublished help by default: both locales, page mappings, relative links, anchors and fresh contract overviews. `-DocsPath` without `-LocalHelp` retains public-site validation for AppSource preparation. No Manor page is added to the public documentation repository by this change.
