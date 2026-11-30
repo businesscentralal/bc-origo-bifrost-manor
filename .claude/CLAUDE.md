@@ -35,6 +35,58 @@ Tests: 98200-98299 (workbook sheet Test App Ranges, row 99015)
 | Codeunit | 10035648 | Manor Secrets ori |
 | Codeunit | 10035649 | Manor Mock Store ori |
 | Test codeunit | 98202 | Manor Setup Tst ori |
+| Codeunit | 10035651 | Manor Client ori |
+| Codeunit | 10035652 | Manor Error Mapper ori |
+| Codeunit | 10035653 | Manor Query Builder ori |
+| Codeunit | 10035654 | Manor Telemetry ori |
+| Test codeunit | 98220 | Manor Client Tst ori |
+| Codeunit | 10035671 | Manor Client Create Impl ori |
+| Codeunit | 10035672 | Manor Client Update Impl ori |
+| Codeunit | 10035673 | Manor Project Create Impl ori |
+| Codeunit | 10035674 | Manor Project Update Impl ori |
+| Codeunit | 10035675 | Manor Activity Create Impl ori |
+| Codeunit | 10035676 | Manor Activity Update Impl ori |
+| Enum extension | 10035677 | Manor Write Msg Type ori |
+| Codeunit | 10035678 | Manor Write Handler ori |
+| Codeunit | 10035679 | Manor Contract Parts ori |
+| Test codeunit | 98260 | Manor Write Tst ori |
+| Codeunit | 10035661 | Manor Client List Impl ori |
+| Codeunit | 10035662 | Manor Client Get Impl ori |
+| Codeunit | 10035663 | Manor Project List Impl ori |
+| Codeunit | 10035664 | Manor Project Get Impl ori |
+| Codeunit | 10035665 | Manor Activity List Impl ori |
+| Enum extension | 10035680 | Manor Read Msg Type ori |
+| Codeunit | 10035681 | Manor Read Parts ori |
+| Codeunit | 10035682 | Manor Read Mgt ori |
+| Test codeunit | 98240 | Manor Read Msg Tst ori |
+
+| Codeunit | 10035650 | Manor Create Mgt ori |
+| Enum extension | 10035683 | Manor Message Types ori |
+| Codeunit | 10035677 | Manor Time Create Impl ori |
+| Codeunit | 10035683 | Manor Expense Create Impl ori |
+| Codeunit | 10035684 | Manor Product Create Impl ori |
+| Test codeunit | 98270 | Manor Creates Tst ori |
+| Enum extension | 10035655 | Manor Message Type ori |
+| Codeunit | 10035656 | Manor Connection Test Impl ori |
+| Codeunit | 10035657 | Manor Firm List Impl ori |
+| Codeunit | 10035658 | Manor User List Impl ori |
+| Codeunit | 10035659 | Manor User Get Impl ori |
+| Codeunit | 10035660 | Manor Rate List Impl ori |
+| Test codeunit | 98230 | Manor Read Tst ori |
+| Test enum extension | 98231 | Manor Read Probe Type ori |
+| Test fixture codeunit | 98232 | Manor Read Probe ori |
+| Enum extension | 10035666 | Manor Read Types ori |
+| Codeunit | 10035666 | Mnr Time List Impl ori |
+| Codeunit | 10035667 | Mnr Product List Impl ori |
+| Codeunit | 10035668 | Mnr Invoice List Impl ori |
+| Codeunit | 10035669 | Mnr Invoice Get Impl ori |
+| Codeunit | 10035670 | Mnr Inbound List Impl ori |
+| Test codeunit | 98250 | Manor Read Types Tst ori |
+| Test table | 98251 | Manor Read Fixture ori |
+| Test codeunit | 98252 | Manor Mock Fixture Sub ori |
+
+| Test codeunit | 98280 | Manor Contract Tst ori |
+| Test codeunit | 98281 | Manor Contract Run ori |
 
 Every new object is added to this table in the same PR.
 
