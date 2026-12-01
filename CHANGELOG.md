@@ -2,6 +2,11 @@
 
 All notable changes to Bifrost Manor are documented here.
 
+## [Unreleased] - #19
+
+### Added
+- [Bifröst Related menu (#19)](https://github.com/businesscentralal/bc-origo-bifrost-manor/issues/19): page extension 10035635 `Bifrost Manor Setup ori` adds **Manor Setup** (is-IS **Uppsetning Manor**) to the Related menu of the Bifröst page, right after **Bifrost Setup**, with English/Icelandic caption and ToolTip. It opens the existing setup page with its existing permissions. Bifrost Foundation dependency floor raised to 28.0.20.0 (app and test app). New test codeunit 98290 `Manor Setup Nav Tst ori` (TestPage, 1033 + 1039, missing setup).
+
 ## [28.0.0.0] - 2026-11-27
 
 ### Added

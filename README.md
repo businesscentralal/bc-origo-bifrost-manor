@@ -18,7 +18,7 @@ recorded in [.claude/CLAUDE.md](.claude/CLAUDE.md).
 
 ## Connection setup
 
-1. Open **Manor Setup** from search or Bifröst Setup.
+1. Open **Manor Setup** from search, or from **Bifröst → Related**, immediately after **Bifrost Setup** (in Icelandic: **Uppsetning Manor** after **Uppsetning Bifröst**). The action opens the same setup page with the same permissions.
 2. Keep **Mock** for connection-free development, or select **Production**/**Test** and enter an instance identifier (letters A–Z, digits, hyphens and underscores; maximum 100 characters).
 3. Use **Set API Key** to enter a new key in the masked dialog. Only key presence is displayed afterwards. **Clear API Key** removes it for the current company.
 4. Enable the connection when configuration is complete. A test environment is a separate instance on the same fixed Manor host.
