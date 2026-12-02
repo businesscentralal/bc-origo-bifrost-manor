@@ -2319,6 +2319,18 @@
           <note from="Developer" annotates="general" priority="2">is-IS=Vinna</note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Manor Setup ori - Action Category_Process - Property Caption</note>
         </trans-unit>
+        <trans-unit id="PageExtension 4097404445 - Action 3322170260 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 859178725">
+          <source>Open the Manor setup for this company.</source>
+          <target>Opna uppsetningu Manor fyrir þetta fyrirtæki.</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Opna uppsetningu Manor fyrir þetta fyrirtæki.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Manor Setup ori - Action ManorSetup - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="PageExtension 4097404445 - Action 3322170260 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve" al-object-target="Page 859178725">
+          <source>Manor Setup</source>
+          <target>Uppsetning Manor</target>
+          <note from="Developer" annotates="general" priority="2">is-IS=Uppsetning Manor</note>
+          <note from="Xliff Generator" annotates="general" priority="3">PageExtension Bifrost Manor Setup ori - Action ManorSetup - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Enum 689737130 - EnumValue 1417814126 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Mock</source>
           <target>Sýndarumhverfi</target>

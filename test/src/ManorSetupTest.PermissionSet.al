@@ -31,6 +31,7 @@ permissionset 98201 "Manor Setup Test ori"
         codeunit "Manor Read Msg Tst ori" = X,
         codeunit "Manor Contract Tst ori" = X,
         codeunit "Manor Contract Run ori" = X,
+        codeunit "Manor Setup Nav Tst ori" = X,
         codeunit "Library Assert" = X,
         codeunit "Library - Lower Permissions" = X,
         codeunit "Permissions Mock" = X;

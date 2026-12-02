@@ -88,6 +88,9 @@ Tests: 98200-98299 (workbook sheet Test App Ranges, row 99015)
 | Test codeunit | 98280 | Manor Contract Tst ori |
 | Test codeunit | 98281 | Manor Contract Run ori |
 
+| Page extension | 10035635 | Bifrost Manor Setup ori |
+| Test codeunit | 98290 | Manor Setup Nav Tst ori |
+
 Every new object is added to this table in the same PR.
 
 ## Product scope (Gunnar 25.11.2026: scaffold Bifrost Manor on https://api.manor.is/)
