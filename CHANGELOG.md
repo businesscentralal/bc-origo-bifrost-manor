@@ -10,6 +10,7 @@ All notable changes to Bifrost Manor are documented here.
 ## [28.0.0.0] - 2026-11-27
 
 ### Added
+- [Help (#9)](https://github.com/businesscentralal/bc-origo-bifrost-manor/issues/9): English and Icelandic setup, API-key handling, all required Manor permissions, environment selection, troubleshooting and glossary. Operation overview chapters are generated from the implemented contracts and checked for drift. Local unpublished help validation checks both languages, page mappings and relative links without publishing Manor on the public site. No new AL objects.
 - [Story H (#8)](https://github.com/businesscentralal/bc-origo-bifrost-manor/issues/8): contract-replay suite `Manor Contract Tst ori` (98280) with runner codeunit 98281: every one of the 24 Manor message types replays a Mock happy path and 401/403/404/422/503 error mapping in 1033 and 1039, a catalogue guard fails when a new `Manor.*` type has no case, and the no-delete guard asserts no `*.Delete` type and no HTTP DELETE. Added `docs/manual-verification.md` for the manual test-instance run (no instance name or key). Test app only; no product objects.
 - Manor.TimeEntry.Create, Manor.Expense.Create and Manor.Product.Create with expectedCount=1, dryRun previews, bilingual contracts, mock tests, time validation and default expense VAT. Objects: codeunits 10035650, 10035677, 10035683–10035684; enum extension 10035683; test codeunit 98270.
 - Create-specific client overload sends once and returns safe localised errors without provider text.

@@ -22,6 +22,10 @@
     in either locale is a broken Help link for those users. When the app has no pages there is nothing to
     look up on the site, and DocsPath is not needed.
 
+.PARAMETER LocalHelp
+    Validate unpublished help in docs/help (the default when local help exists and DocsPath is omitted).
+    Checks bilingual page mappings, local links, anchors and generated contract overviews; does not claim public/F1 help is available.
+
 .PARAMETER DocsPath
     Path to a checkout of businesscentralal/bifrost. Required when the app has pages.
 
@@ -37,7 +41,8 @@
 param(
     [string]$DocsPath = '',
     [string]$AppFolder = (Join-Path $PSScriptRoot '..\app'),
-    [string]$DocsApp = 'manor'
+    [string]$DocsApp = 'manor',
+    [switch]$LocalHelp
 )
 
 $ErrorActionPreference = 'Stop'
@@ -55,6 +60,68 @@ foreach ($property in 'help', 'privacyStatement', 'EULA') {
     $value = [string]$appJson.$property
     if (-not $value.StartsWith($siteRoot)) { $problems.Add("app.json $property is '$value' - it must start with $siteRoot") }
 }
+# Unpublished apps keep help in this repository. Supplying DocsPath retains the public-site checks below.
+$localRoot = Join-Path $PSScriptRoot '../docs/help'
+if ($LocalHelp -or (($DocsPath -eq '') -and (Test-Path -LiteralPath $localRoot))) {
+    if ($DocsPath -ne '') { $localRoot = $DocsPath }
+    $mapPath = Join-Path $localRoot 'pages.json'
+    if (-not (Test-Path -LiteralPath $mapPath)) { throw "Missing local page map: $mapPath" }
+    $map = Get-Content $mapPath -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
+    $expected = "$siteRoot{0}/$DocsApp/"
+    if ([string]$appJson.contextSensitiveHelpUrl -ne $expected) {
+        $problems.Add("Unpublished app contextSensitiveHelpUrl must retain $expected until AppSource preparation.")
+    }
+    $pageNames = @()
+    foreach ($page in $pages) {
+        if ($page.Header.Groups[1].Value -eq 'pageextension') { continue }
+        $name = $page.Header.Groups[3].Value
+        $pageNames += $name
+        if (-not $map.ContainsKey($name)) { $problems.Add("No local help mapping for $name"); continue }
+        $slug = [string]$map[$name]
+        if ($slug -notmatch '^[a-z0-9]+(-[a-z0-9]+)*$') { $problems.Add("Invalid local help slug: $slug"); continue }
+        foreach ($locale in 'en-US', 'is-IS') {
+            if (-not (Test-Path -LiteralPath (Join-Path $localRoot "$locale/$slug.md"))) { $problems.Add("Missing $locale help for $name") }
+        }
+    }
+    foreach ($name in $map.Keys) { if ($name -notin $pageNames) { $problems.Add("Stale local page mapping: $name") } }
+    $enFiles = @(Get-ChildItem (Join-Path $localRoot 'en-US') -Filter '*.md' | Select-Object -ExpandProperty Name)
+    $isFiles = @(Get-ChildItem (Join-Path $localRoot 'is-IS') -Filter '*.md' | Select-Object -ExpandProperty Name)
+    if (Compare-Object $enFiles $isFiles) { $problems.Add('Local help filenames differ between en-US and is-IS.') }
+    foreach ($locale in 'en-US', 'is-IS') {
+        foreach ($required in 'index', 'manor-setup', 'manor-api-key', 'message-types', 'troubleshooting', 'glossary') {
+            if (-not (Test-Path -LiteralPath (Join-Path $localRoot "$locale/$required.md"))) { $problems.Add("Missing local chapter: $locale/$required") }
+        }
+        foreach ($file in (Get-ChildItem (Join-Path $localRoot $locale) -Filter '*.md')) {
+            $text = Get-Content $file.FullName -Raw -Encoding UTF8
+            if ($text -notmatch ('(?m)^locale: ' + [regex]::Escape($locale.ToLowerInvariant()) + '$')) { $problems.Add("Missing or incorrect locale: $($file.Name)") }
+            foreach ($link in [regex]::Matches($text, '\[[^\]]+\]\(([^)]+)\)')) {
+                $target = $link.Groups[1].Value
+                if ($target -match '^https://') { continue }
+                if ($target -match '^[a-zA-Z][a-zA-Z0-9+.-]*:|^/|\\') { $problems.Add("Unsafe help link: $target"); continue }
+                $parts = $target -split '#', 2
+                $path = if ($parts[0]) { Join-Path $file.DirectoryName $parts[0] } else { $file.FullName }
+                $fullPath = [System.IO.Path]::GetFullPath($path)
+                $fullRoot = [System.IO.Path]::GetFullPath($localRoot).TrimEnd([System.IO.Path]::DirectorySeparatorChar) + [System.IO.Path]::DirectorySeparatorChar
+                if (-not $fullPath.StartsWith($fullRoot, [System.StringComparison]::Ordinal)) { $problems.Add("Help link escapes local help: $target"); continue }
+                if (-not (Test-Path -LiteralPath $fullPath -PathType Leaf)) { $problems.Add("Broken local link in $($file.Name): $target"); continue }
+                if ($parts.Count -eq 2) {
+                    $headings = [regex]::Matches((Get-Content $fullPath -Raw -Encoding UTF8), '(?m)^#{1,6} (.+)$')
+                    $anchors = @($headings | ForEach-Object { ($_.Groups[1].Value.ToLowerInvariant() -replace '[^\p{L}\p{N}_ -]', '') -replace ' ', '-' })
+                    if ($parts[1] -notin $anchors) { $problems.Add("Missing anchor in $($file.Name): $target") }
+                }
+            }
+        }
+    }
+    & (Join-Path $PSScriptRoot 'Update-ManorMessageHelp.ps1') -Check -AppFolder $AppFolder -HelpFolder $localRoot
+    Write-Host "Checked $($pages.Count) page mappings, bilingual chapter parity, local links and registered contract overviews."
+    if ($problems.Count -gt 0) {
+        $problems | ForEach-Object { Write-Host "::error::$_" }
+        throw "$($problems.Count) local help problem(s)."
+    }
+    Write-Host 'Local unpublished help is valid. Public/F1 help is not published or verified.'
+    exit 0
+}
+
 $helpUrl = [string]$appJson.contextSensitiveHelpUrl
 if ($pages.Count -eq 0) {
     $expected = "$siteRoot{0}/$DocsApp/"
