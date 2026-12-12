@@ -25,4 +25,5 @@ All notable changes to Bifrost Manor are documented here.
 - Manor API reference summary (`docs/manor-api-summary.md`).
 
 ### Fixed
+- CI (#24): sync the Runtime Package workflow from core#1832/#1833 (matrix majors below `app.json` `application` are skipped with a step-summary line instead of failing). The workflow file itself goes through the gated CI-config push. No AL changes or new object IDs.
 - Resolve object-ID collisions with the merged write types: move Manor Expense Create Impl ori to codeunit 10035683, Manor Product Create Impl ori to codeunit 10035684, and Manor Message Types ori to enum extension 10035683. Existing enum value IDs, message names and contracts are unchanged.
