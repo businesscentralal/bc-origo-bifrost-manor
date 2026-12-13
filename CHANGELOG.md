@@ -2,7 +2,10 @@
 
 All notable changes to Bifrost Manor are documented here.
 
-## [Unreleased] - #19
+## [Unreleased] - #19, #22
+
+### Fixed
+- CI readiness wait (#22): reused Test containers check live app-info before replaying startup logs. Remaining waits fail after 10 minutes (5 without new log lines) for Test and 20 minutes (10 without new log lines) for Default. Added the Alpaca v2.11 fixture and mocked regression checks. No AL changes or new object IDs.
 
 ### Added
 - [Bifröst Related menu (#19)](https://github.com/businesscentralal/bc-origo-bifrost-manor/issues/19): page extension 10035635 `Bifrost Manor Setup ori` adds **Manor Setup** (is-IS **Uppsetning Manor**) to the Related menu of the Bifröst page, right after **Bifrost Setup**, with English/Icelandic caption and ToolTip. It opens the existing setup page with its existing permissions. Bifrost Foundation dependency floor raised to 28.0.20.0 (app and test app). New test codeunit 98290 `Manor Setup Nav Tst ori` (TestPage, 1033 + 1039, missing setup).
