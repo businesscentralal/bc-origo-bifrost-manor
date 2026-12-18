@@ -121,7 +121,7 @@ Repository: bc-origo-bifrost-manor
 Default branch: main
 
 ## Dependencies
-- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.16.0)
+- Bifrost Foundation (`7505e808-6e52-4b96-a328-82573391297a`, 28.0.26.0)
 
 App ID `b5ea6876-e337-4f58-a79e-cd15d6c157a8`, test app ID `722dcc26-ef33-4e28-abe0-4da350b5d240`.
 
