@@ -38,7 +38,7 @@ An **instance** identifies the Manor environment. Enter only its identifier, not
 
 ## Configure Business Central
 
-1. In Business Central, choose search (**Alt+Q**), enter **Manor Setup**, and open the page. You can also open it from **Bifrost Setup**.
+1. In Business Central, choose search (**Alt+Q**), enter **Manor Setup**, and open the page. You can also open it from **Bifrost Setup**, or on the **Bifröst** page choose **Setup** > **Manor Setup** in the menu bar.
 2. Leave **Enabled** off while configuring. Select **Environment** and, for Production or Test, enter **Instance**.
 3. Choose **Set API Key** and follow [Store or replace the API key](manor-api-key.md). **Has API Key** shows presence only.
 4. Turn **Enabled** on when the setup is complete. New setup defaults to disabled and Mock.

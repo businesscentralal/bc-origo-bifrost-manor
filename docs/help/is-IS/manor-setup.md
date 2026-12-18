@@ -38,7 +38,7 @@ Innbyggða hlutverkið **Stjórnandi** nær yfir taxta og reikningagerð. Búðu
 
 ## Stilla Business Central
 
-1. Opnaðu leit í Business Central (**Alt+Q**), leitaðu að **Uppsetning Manor** og opnaðu síðuna. Einnig er hægt að opna hana úr uppsetningu Bifrastar.
+1. Opnaðu leit í Business Central (**Alt+Q**), leitaðu að **Uppsetning Manor** og opnaðu síðuna. Einnig er hægt að opna hana úr uppsetningu Bifrastar, eða velja **Uppsetning** > **Uppsetning Manor** í valmyndarstikunni á síðunni **Bifröst**.
 2. Hafðu **Virkt** ómerkt meðan þú stillir tenginguna. Veldu **Umhverfi**. Fyrir Raunumhverfi eða Prófunarumhverfi skaltu fylla út **Tilvik**.
 3. Veldu **Stilla API-lykil** og fylgdu [leiðbeiningunum um API-lykil](manor-api-key.md). **API-lykill til staðar** sýnir aðeins hvort lykill er vistaður.
 4. Merktu við **Virkt** þegar uppsetningu er lokið. Ný uppsetning er óvirk og notar Sýndarumhverfi.
