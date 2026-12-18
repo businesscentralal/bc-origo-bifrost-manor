@@ -49,14 +49,14 @@ codeunit 98291 "Manor Setup Perm Tst ori"
         VerifyCell(ReadSetTok, 1039, 'Uppsetning Manor');
     end;
 
-    /// <summary>No Manor role, English: the setup page does not open.</summary>
+    /// <summary>No Manor role, English: the action is not on the page and the setup page does not open.</summary>
     [Test]
     procedure Scenario_AC2_NoSetupAccessEnglish()
     begin
         VerifyNoAccessCell(1033);
     end;
 
-    /// <summary>No Manor role, Icelandic: the setup page does not open.</summary>
+    /// <summary>No Manor role, Icelandic: the action is not on the page and the setup page does not open.</summary>
     [Test]
     procedure Scenario_AC2_NoSetupAccessIcelandic()
     begin
@@ -93,6 +93,7 @@ codeunit 98291 "Manor Setup Perm Tst ori"
     var
         BifrostPage: TestPage "Bifrost ori";
         SavedLanguage: Integer;
+        IsVisible: Boolean;
     begin
         // [GIVEN] Existing setup, restrictive permissions with the Bifröst page base set and no Manor role.
         Initialize();
@@ -100,11 +101,14 @@ codeunit 98291 "Manor Setup Perm Tst ori"
         LowerPermissions.AddPermissionSet(BaseSetTok);
         SavedLanguage := GlobalLanguage();
         GlobalLanguage(LanguageId);
-        // [WHEN] The user opens the Bifröst page.
+        // [WHEN] The user opens the Bifröst page and looks for the setup action.
         BifrostPage.OpenView();
-        // [THEN] The setup page cannot be opened: the action is hidden or disabled, or invoking it fails.
-        if BifrostPage.ManorSetup.Visible() and BifrostPage.ManorSetup.Enabled() then
-            asserterror BifrostPage.ManorSetup.Invoke();
+        // [THEN] The platform removes the action for a user who cannot run Manor Setup, so it cannot be seen or invoked.
+        asserterror IsVisible := BifrostPage.ManorSetup.Visible();
+        Assert.IsFalse(IsVisible, 'The Manor setup action must not be visible without a Manor role');
+        Assert.AreNotEqual('', GetLastErrorText(), 'The Manor setup action must not be on the page without a Manor role');
+        asserterror BifrostPage.ManorSetup.Invoke();
+        Assert.AreNotEqual('', GetLastErrorText(), 'The Manor setup action must not open without a Manor role');
         BifrostPage.Close();
         GlobalLanguage(SavedLanguage);
     end;
@@ -114,6 +118,7 @@ codeunit 98291 "Manor Setup Perm Tst ori"
         Setup: Record "Manor Setup ori";
     begin
         Assert.IsTrue(PermissionsMock.IsStarted(), 'The runner must enable restrictive permission mocking.');
+        LowerPermissions.SetOutsideO365Scope();
         Setup.GetRecordOnce();
         Commit();
     end;
