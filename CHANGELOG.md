@@ -2,12 +2,13 @@
 
 All notable changes to Bifrost Manor are documented here.
 
-## [Unreleased] - #19, #22, #28
+## [Unreleased] - #19, #22, #28, #30
 
 ### Fixed
 - CI readiness wait (#22): reused Test containers check live app-info before replaying startup logs. Remaining waits fail after 10 minutes (5 without new log lines) for Test and 20 minutes (10 without new log lines) for Default. Added the Alpaca v2.11 fixture and mocked regression checks. No AL changes or new object IDs.
 
 ### Changed
+- [HTTP registration (#30)](https://github.com/businesscentralal/bc-origo-bifrost-manor/issues/30): register Manor with Foundation's five-parameter `AddApp` and `HttpRequired = true`, because `Manor HTTP Impl ori` owns the production `HttpClient`. Registry tests verify the requirement and duplicate-free rebuild in English and Icelandic. Foundation floors remain 28.0.26.0; until that release the build compiles against the latest Foundation `main` build, and the release work moves it back to the published 28.0.26 (core#1880). No new object IDs; no docs impact.
 - [Setup in the menu bar (#28)](https://github.com/businesscentralal/bc-origo-bifrost-manor/issues/28): page extension 10035635 `Bifrost Manor Setup ori` promotes **Manor Setup** (is-IS **Uppsetning Manor**) with `actionref(ManorSetup_Promoted)` into Foundation's **Setup** group (`Category_Setup`, core#1878) of the Bifröst menu bar, after **Bifrost Setup**. The action, its caption, page and permissions are unchanged. Bifrost Foundation dependency floor raised to 28.0.26.0 (app and test app). README and the en-US/is-IS Manor Setup help name the new place. New test codeunit 98291 `Manor Setup Perm Tst ori` (AC2 permission matrix: Full, Read and no setup access, 1033 + 1039, restrictive permissions); no new product object IDs.
 
 ### Added

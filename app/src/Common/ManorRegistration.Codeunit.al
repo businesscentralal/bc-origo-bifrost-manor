@@ -19,6 +19,7 @@ codeunit 10035635 "Manor Registration ori"
         AppInfo: ModuleInfo;
     begin
         NavApp.GetCurrentModuleInfo(AppInfo);
-        AppRegistry.AddApp(Apps, AppInfo.Id(), CopyStr(AppInfo.Name(), 1, 250), Page::"Manor Setup ori");
+        // HttpClient in app/src/Transport/ManorHTTPImpl.Codeunit.al requires this app's HTTP permission.
+        AppRegistry.AddApp(Apps, AppInfo.Id(), CopyStr(AppInfo.Name(), 1, 250), Page::"Manor Setup ori", true);
     end;
 }

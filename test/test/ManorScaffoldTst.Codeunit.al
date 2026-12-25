@@ -64,6 +64,53 @@ codeunit 98200 "Manor Scaffold Tst ori"
         Assert.AreEqual(Page::"Manor Setup ori", TempApps."Setup Page Id", 'The registry must retain the setup page.');
     end;
 
+    /// <summary>Checks Manor's own HTTP requirement through registry discovery in English.</summary>
+    [Test]
+    procedure Issue30_AC02_HttpRequiredEnglish()
+    begin
+        VerifyHttpRequired(1033);
+    end;
+
+    /// <summary>Checks Manor's own HTTP requirement through registry discovery in Icelandic.</summary>
+    [Test]
+    procedure Issue30_AC02_HttpRequiredIcelandic()
+    begin
+        VerifyHttpRequired(1039);
+    end;
+
+    local procedure VerifyHttpRequired(LanguageId: Integer)
+    var
+        TempApps: Record "Registered App ori" temporary;
+        AppRegistry: Codeunit "App Registry ori";
+        PreviousLanguage: Integer;
+        IsRegistered: Boolean;
+        HttpRequired: Boolean;
+        RegistrationCount: Integer;
+    begin
+        // [GIVEN] Manor is installed and registry discovery runs in the requested language.
+        Initialize();
+        Assert.IsTrue(PermissionsMock.IsStarted(), 'The test runner must enable permission mocking.');
+        PreviousLanguage := GlobalLanguage();
+        GlobalLanguage(LanguageId);
+        LowerPermissions.SetExactPermissionSet('BIFROST LicAdm ori');
+        LowerPermissions.AddPermissionSet('Manor Setup Test ori');
+
+        // [WHEN] Foundation discovers and rebuilds its temporary application registry.
+        AppRegistry.GetApps(TempApps);
+        AppRegistry.GetApps(TempApps);
+        IsRegistered := TempApps.Get(AppUnderTestId);
+        HttpRequired := TempApps."Http Required";
+        TempApps.SetRange("App Id", AppUnderTestId);
+        RegistrationCount := TempApps.Count();
+        LowerPermissions.SetOutsideO365Scope();
+        GlobalLanguage(PreviousLanguage);
+
+        // [THEN] The single Manor registration requires its own outbound HTTP permission.
+        Assert.IsTrue(IsRegistered, 'Manor must be registered in each supported language.');
+        Assert.IsTrue(HttpRequired, 'Manor owns its production HttpClient and must require HTTP permission.');
+        Assert.AreEqual(1, RegistrationCount, 'Rebuilding discovery must retain exactly one Manor registration.');
+    end;
+
     /// <summary>Exercises licence-administrator setup access in English.</summary>
     [Test]
     procedure Scenario_AC05_LicenceAdmin_OpensReadOnlySetupEnglish()
